@@ -1,0 +1,111 @@
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #F0F2F5;
+    -primary-color: #000080;
+    -primary-hover: #0000CD;
+    -border-light: #D1D1D1;
+}
+
+.label {
+    -fx-text-fill: #1A1A1A;
+}
+
+.label-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+
+.button {
+    -fx-background-color: #000080;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #0000CD;
+}
+
+.button:pressed {
+    -fx-background-color: #000050;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color: white;
+    -fx-border-color: #D1D1D1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #000080;
+}
+
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #D1D1D1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box:hover,
+.combo-box:focused {
+    -fx-border-color: #000080;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #000080;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #000080;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #0000A0;
+    -fx-border-width: 0 1 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #d0d8ff;
+}
+
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #D1D1D1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #D1D1D1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+}

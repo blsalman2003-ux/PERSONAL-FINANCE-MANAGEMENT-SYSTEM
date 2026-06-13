@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.TransactionsController">
+
+    <!-- TOP: navigation + phase 5 toolbar -->
+    <top>
+        <VBox style="-fx-padding:8; -fx-spacing:6;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button onAction="#goBack" text="&lt; Back"/>
+                <Label style="-fx-font-size:18;" styleClass="label-title" text="Transactions"/>
+            </HBox>
+            <!-- Phase 5 Toolbar -->
+            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding:4 0 0 0;">
+                <Button fx:id="refreshBtn" onAction="#handleRefresh" text="Refresh"/>
+                <Button fx:id="summaryBtn" onAction="#handleGenerateSummary" text="Category Summary"/>
+                <Button fx:id="cancelBtn"  onAction="#handleCancel"
+                        text="Cancel" style="-fx-background-color:#c62828;" disable="true"/>
+                <ProgressIndicator fx:id="progressIndicator" prefWidth="24" prefHeight="24" visible="false"/>
+                <Label fx:id="statusLabel" text="" style="-fx-text-fill:#555;"/>
+            </HBox>
+            <!-- Balance Row -->
+            <HBox spacing="20" style="-fx-padding:4 0 0 0;">
+                <VBox style="-fx-background-color:#e8f5e9; -fx-padding:6 12; -fx-background-radius:6;">
+                    <Label text="Income"/>
+                    <Label fx:id="incomeLabel" text="\$0.00" style="-fx-text-fill:#2e7d32; -fx-font-weight:bold;"/>
+                </VBox>
+                <VBox style="-fx-background-color:#fce4ec; -fx-padding:6 12; -fx-background-radius:6;">
+                    <Label text="Expenses"/>
+                    <Label fx:id="expensesLabel" text="\$0.00" style="-fx-text-fill:#c62828; -fx-font-weight:bold;"/>
+                </VBox>
+                <VBox style="-fx-background-color:#e3f2fd; -fx-padding:6 12; -fx-background-radius:6;">
+                    <Label text="Balance"/>
+                    <Label fx:id="balanceLabel" text="\$0.00" style="-fx-text-fill:#1565c0; -fx-font-weight:bold;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- LEFT: form + search -->
+    <left>
+        <VBox spacing="8" style="-fx-padding:12; -fx-min-width:220;">
+            <Label style="-fx-font-weight:bold;" text="Add / Edit Transaction"/>
+            <TextField fx:id="amount" promptText="Amount"/>
+            <ComboBox fx:id="categoryBox" prefWidth="200" promptText="Select Category"/>
+            <ComboBox fx:id="typeBox"     prefWidth="200" promptText="Type (Income / Expense)"/>
+            <DatePicker fx:id="datePicker" prefWidth="200"/>
+            <TextField fx:id="descriptionField" promptText="Description (optional)"/>
+            <Button onAction="#handleAdd"    prefWidth="200" text="Add Transaction"/>
+            <Button onAction="#handleEdit"   prefWidth="200" text="Edit Transaction"/>
+            <Button onAction="#handleDelete" prefWidth="200" text="Delete Transaction"
+                    style="-fx-background-color:#c62828;"/>
+
+            <Label style="-fx-padding:6 0 0 0; -fx-font-weight:bold;" text="Search / Sort"/>
+            <TextField fx:id="searchCategoryField" promptText="Search by Category"/>
+            <DatePicker fx:id="searchDatePicker" prefWidth="200" promptText="Filter by Date"/>
+            <Button onAction="#handleSearch" prefWidth="200" text="Search"/>
+            <ComboBox fx:id="sortCombo" prefWidth="200" promptText="Sort by Amount / Date"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER: table + summary area -->
+    <center>
+        <VBox style="-fx-padding:8; -fx-spacing:8;">
+            <TableView fx:id="table" onMouseClicked="#handleSelect" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId"          prefWidth="60"  text="ID"/>
+                    <TableColumn fx:id="colAmount"       prefWidth="90"  text="Amount"/>
+                    <TableColumn fx:id="colCategory"     prefWidth="120" text="Category"/>
+                    <TableColumn fx:id="colType"         prefWidth="90"  text="Type"/>
+                    <TableColumn fx:id="colDate"         prefWidth="100" text="Date"/>
+                    <TableColumn fx:id="colDescription"  prefWidth="160" text="Description"/>
+                </columns>
+            </TableView>
+            <!-- Phase 5 Summary TextArea -->
+            <TextArea fx:id="summaryArea" prefHeight="160" editable="false"
+                      promptText="Category summary will appear here..."
+                      style="-fx-font-family: monospace; -fx-font-size:12;"/>
+        </VBox>
+    </center>
+</BorderPane>

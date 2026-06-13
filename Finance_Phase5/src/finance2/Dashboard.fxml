@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="420" prefWidth="580" stylesheets="@style.css"
+            xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController">
+
+    <top>
+        <VBox style="-fx-padding:18; -fx-spacing:4;">
+            <Label fx:id="welcomeLabel" styleClass="label-title" text="Welcome!"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="16" style="-fx-padding:20;">
+
+            <!-- Balance Summary Row -->
+            <HBox spacing="20" alignment="CENTER">
+                <VBox style="-fx-background-color:#e8f5e9; -fx-padding:16; -fx-background-radius:10; -fx-min-width:140;">
+                    <Label text="Total Income" style="-fx-font-weight:bold;"/>
+                    <Label fx:id="incomeLabel" text="\$0.00" style="-fx-font-size:18; -fx-text-fill:#2e7d32; -fx-font-weight:bold;"/>
+                </VBox>
+                <VBox style="-fx-background-color:#fce4ec; -fx-padding:16; -fx-background-radius:10; -fx-min-width:140;">
+                    <Label text="Total Expenses" style="-fx-font-weight:bold;"/>
+<Label fx:id="expensesLabel" text="\$0.00" style="-fx-font-size:18; -fx-text-fill:#c62828; -fx-font-weight:bold;"/>                </VBox>
+                <VBox style="-fx-background-color:#e3f2fd; -fx-padding:16; -fx-background-radius:10; -fx-min-width:140;">
+                    <Label text="Balance" style="-fx-font-weight:bold;"/>
+<Label fx:id="balanceLabel" text="\$0.00" style="-fx-font-size:18; -fx-text-fill:#1565c0; -fx-font-weight:bold;"/>                </VBox>
+            </HBox>
+
+            <ProgressIndicator fx:id="progressIndicator" prefWidth="30" prefHeight="30" visible="false"/>
+
+            <!-- Navigation Buttons -->
+            <Button onAction="#goToCategories"  prefWidth="200" text="Categories"/>
+            <Button onAction="#goToTransactions" prefWidth="200" text="Transactions"/>
+            <Button onAction="#goToReports"      prefWidth="200" text="Reports"/>
+            <Button onAction="#goToStatement"    prefWidth="200" text="Financial Statement"/>
+            <Button onAction="#handleRefresh"    prefWidth="200" text="Refresh Balance"
+                    style="-fx-background-color:#1565c0;"/>
+            <Button onAction="#logout"           prefWidth="200" text="Logout"
+                    style="-fx-background-color:#c62828;"/>
+        </VBox>
+    </center>
+</BorderPane>
